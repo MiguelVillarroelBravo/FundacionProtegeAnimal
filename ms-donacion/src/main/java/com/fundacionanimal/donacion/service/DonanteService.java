@@ -1,7 +1,7 @@
 package com.fundacionanimal.donacion.service;
 
 import java.util.Optional;
-
+import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.fundacionanimal.donacion.model.Donante;
@@ -13,6 +13,10 @@ import lombok.RequiredArgsConstructor;
 public class DonanteService {
 
 	private final DonanteRepository donanteRepository;
+
+	public List<Donante> listarDonantes() {
+    return donanteRepository.findAll();
+}
 
 	public Donante registrarDonante(Donante donante) {
 		return donanteRepository.save(donante);

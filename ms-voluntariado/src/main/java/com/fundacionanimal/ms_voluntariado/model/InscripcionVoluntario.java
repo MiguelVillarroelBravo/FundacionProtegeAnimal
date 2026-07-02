@@ -22,15 +22,24 @@ public class InscripcionVoluntario {
 	@Column(name = "rut_voluntario", nullable = false, length = 12)
 	private String rutVoluntario;
 
+	@Column(name = "nombre_voluntario", length = 100)
+	private String nombreVoluntario;
+
+	@Column(name = "telefono_voluntario", length = 20)
+	private String telefonoVoluntario;
+
 	@Column(name = "asistencia_confirmada", nullable = false)
 	private Boolean asistenciaConfirmada;
 
 	public InscripcionVoluntario() {
 	}
 
-	public InscripcionVoluntario(Long idActividad, String rutVoluntario, Boolean asistenciaConfirmada) {
+	public InscripcionVoluntario(Long idActividad, String rutVoluntario, String nombreVoluntario,
+			String telefonoVoluntario, Boolean asistenciaConfirmada) {
 		this.idActividad = idActividad;
 		this.rutVoluntario = rutVoluntario;
+		this.nombreVoluntario = nombreVoluntario;
+		this.telefonoVoluntario = telefonoVoluntario;
 		this.asistenciaConfirmada = asistenciaConfirmada;
 	}
 
@@ -56,6 +65,22 @@ public class InscripcionVoluntario {
 
 	public void setRutVoluntario(String rutVoluntario) {
 		this.rutVoluntario = rutVoluntario;
+	}
+
+	public String getNombreVoluntario() {
+		return nombreVoluntario;
+	}
+
+	public void setNombreVoluntario(String nombreVoluntario) {
+		this.nombreVoluntario = nombreVoluntario;
+	}
+
+	public String getTelefonoVoluntario() {
+		return telefonoVoluntario;
+	}
+
+	public void setTelefonoVoluntario(String telefonoVoluntario) {
+		this.telefonoVoluntario = telefonoVoluntario;
 	}
 
 	public Boolean getAsistenciaConfirmada() {

@@ -11,4 +11,6 @@ import com.fundacionanimal.ms_apadrinamientos.model.Apadrinamiento;
 public interface ApadrinamientoRepository extends JpaRepository<Apadrinamiento, Long> {
 
 	List<Apadrinamiento> findByFkRutPadrinoAndEstado(String fkRutPadrino, String estado);
+
+	List<Apadrinamiento> findByEstado(String estado);
 }
