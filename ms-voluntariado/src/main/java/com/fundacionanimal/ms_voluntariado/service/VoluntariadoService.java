@@ -1,6 +1,5 @@
 package com.fundacionanimal.ms_voluntariado.service;
 
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -28,6 +27,71 @@ public class VoluntariadoService {
 		return actividadRepository.findByCuposDisponiblesGreaterThan(0);
 	}
 
+	public List<Actividad> listarTodasActividades() {
+		return actividadRepository.findAll();
+	}
+
+	public Optional<Actividad> obtenerActividadPorId(Long id) {
+		return actividadRepository.findById(id);
+	}
+
+	public Actividad crearActividad(Actividad actividad) {
+		return actividadRepository.save(actividad);
+	}
+
+	@Transactional
+	public Actividad actualizarActividad(Long id, Actividad datosNuevos) {
+		Actividad existente = actividadRepository.findById(id).orElse(null);
+		if (existente == null) {
+			return null;
+		}
+
+		existente.setNombreActividad(datosNuevos.getNombreActividad());
+		existente.setFecha(datosNuevos.getFecha());
+		existente.setCuposDisponibles(datosNuevos.getCuposDisponibles());
+		return actividadRepository.save(existente);
+	}
+
+	public boolean eliminarActividad(Long id) {
+		if (!actividadRepository.existsById(id)) {
+			return false;
+		}
+		actividadRepository.deleteById(id);
+		return true;
+	}
+
+	public List<InscripcionVoluntario> listarInscripciones() {
+		return inscripcionVoluntarioRepository.findAll();
+	}
+
+	@Transactional
+	public InscripcionVoluntario actualizarAsistencia(Long id, Boolean confirmada) {
+		InscripcionVoluntario inscripcion = inscripcionVoluntarioRepository.findById(id).orElse(null);
+		if (inscripcion == null) {
+			return null;
+		}
+
+		inscripcion.setAsistenciaConfirmada(confirmada);
+		return inscripcionVoluntarioRepository.save(inscripcion);
+	}
+
+	@Transactional
+	public boolean eliminarInscripcion(Long id) {
+		InscripcionVoluntario inscripcion = inscripcionVoluntarioRepository.findById(id).orElse(null);
+		if (inscripcion == null) {
+			return false;
+		}
+
+		actividadRepository.findById(inscripcion.getIdActividad()).ifPresent(actividad -> {
+			Integer cupos = actividad.getCuposDisponibles();
+			actividad.setCuposDisponibles(cupos == null ? 1 : cupos + 1);
+			actividadRepository.save(actividad);
+		});
+
+		inscripcionVoluntarioRepository.deleteById(id);
+		return true;
+	}
+
 	@Transactional
 	public InscripcionVoluntario inscribirVoluntario(InscripcionVoluntario inscripcion) {
 		Optional<Actividad> opcionalActividad = actividadRepository.findById(inscripcion.getIdActividad());
@@ -44,9 +108,7 @@ public class VoluntariadoService {
 		actividad.setCuposDisponibles(cupos - 1);
 		actividadRepository.save(actividad);
 
-		if (inscripcion.getAsistenciaConfirmada() == null) {
-			inscripcion.setAsistenciaConfirmada(false);
-		}
+		inscripcion.setAsistenciaConfirmada(true);
 
 		return inscripcionVoluntarioRepository.save(inscripcion);
 	}

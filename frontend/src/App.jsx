@@ -3,8 +3,9 @@ import Donaciones from './components/Donaciones.jsx';
 import GestionDonaciones from './components/GestionDonaciones.jsx';
 import Inventario from './components/Inventario.jsx';
 import Voluntariado from './components/Voluntariado.jsx';
+import GestionVoluntariado from './components/GestionVoluntariado.jsx';
 import Apadrinamientos from './components/Apadrinamientos.jsx';
-import Alertas from './components/Alertas.jsx';
+import GestionApadrinamientos from './components/GestionApadrinamientos.jsx';
 import logoFundacion from './assets/LogoFundacion.png';
 
 const publicSections = [
@@ -15,8 +16,9 @@ const publicSections = [
 
 const adminSections = [
   { id: 'gestion-donaciones', label: 'Gestion de Donaciones', component: GestionDonaciones },
-  { id: 'inventario', label: 'Inventario', component: Inventario },
-  { id: 'alertas', label: 'Alertas', component: Alertas }
+  { id: 'gestion-apadrinamientos', label: 'Gestion de Apadrinamientos', component: GestionApadrinamientos },
+  { id: 'gestion-voluntariado', label: 'Gestion de Voluntariado', component: GestionVoluntariado },
+  { id: 'inventario', label: 'Inventario', component: Inventario }
 ];
 
 function App() {
@@ -66,7 +68,7 @@ function App() {
           <p>
             {activeRole === 'publico'
               ? 'Acceso para donaciones, apadrinamientos y voluntariado.'
-              : 'Gestion interna de donaciones, inventario y alertas.'}
+              : 'Gestion interna de donaciones, inventario, apadrinamientos y voluntariado.'}
           </p>
         </div>
 

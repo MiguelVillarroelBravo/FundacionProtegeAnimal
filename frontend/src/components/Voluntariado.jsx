@@ -6,6 +6,8 @@ import StatusMessage from './StatusMessage.jsx';
 function Voluntariado() {
   const [actividades, setActividades] = useState([]);
   const [rutVoluntario, setRutVoluntario] = useState('');
+  const [nombreVoluntario, setNombreVoluntario] = useState('');
+  const [telefonoVoluntario, setTelefonoVoluntario] = useState('');
   const [actividadSeleccionada, setActividadSeleccionada] = useState('');
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -33,9 +35,13 @@ function Voluntariado() {
       await api.post('/api/voluntariado/inscribir', {
         idActividad: Number(actividadSeleccionada),
         rutVoluntario,
-        asistenciaConfirmada: false
+        nombreVoluntario,
+        telefonoVoluntario,
+        asistenciaConfirmada: true
       });
       setRutVoluntario('');
+      setNombreVoluntario('');
+      setTelefonoVoluntario('');
       setActividadSeleccionada('');
       setSuccess('Inscripcion registrada correctamente.');
       cargarActividades();
@@ -49,7 +55,7 @@ function Voluntariado() {
       <StatusMessage error={error} success={success} />
 
       <form className="row g-3 mb-4" onSubmit={inscribir}>
-        <div className="col-md-5">
+        <div className="col-md-4">
           <label className="form-label">Actividad</label>
           <select className="form-select" value={actividadSeleccionada} onChange={(event) => setActividadSeleccionada(event.target.value)} required>
             <option value="">Seleccionar actividad</option>
@@ -60,11 +66,19 @@ function Voluntariado() {
             ))}
           </select>
         </div>
-        <div className="col-md-5">
+        <div className="col-md-2">
           <label className="form-label">RUT voluntario</label>
           <input className="form-control" value={rutVoluntario} onChange={(event) => setRutVoluntario(event.target.value)} maxLength="12" required />
         </div>
-        <div className="col-md-2 d-flex align-items-end">
+        <div className="col-md-3">
+          <label className="form-label">Nombre</label>
+          <input className="form-control" value={nombreVoluntario} onChange={(event) => setNombreVoluntario(event.target.value)} maxLength="100" required />
+        </div>
+        <div className="col-md-2">
+          <label className="form-label">Telefono</label>
+          <input className="form-control" value={telefonoVoluntario} onChange={(event) => setTelefonoVoluntario(event.target.value)} maxLength="20" required />
+        </div>
+        <div className="col-md-1 d-flex align-items-end">
           <button className="btn btn-success w-100" type="submit">Inscribirme</button>
         </div>
       </form>
